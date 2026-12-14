@@ -59,12 +59,27 @@ running from source.
 
 ## External commands
 
-The POA Calculator (pvlib) filter runs an external command, normally the `ghi-to-poa` script of
-the SolarNodeOS `sn-pvlib` package, to calculate POA irradiance. The simulator runs a command only
-when its full path is in the **Allowed Commands** list, on the Environment tab of the inputs.
-Allow only programs you trust, as they run on the computer running the simulator. A list of
-commands to allow in every simulation can also be set when starting the simulator, with
-`--sim.commands.allowed=/path/to/command,/another/command`.
+The pvlib filters, POA Calculator and PV Expected Power Calculator, work as they do on a node. They
+post their calculations to the pvlib server at their **Server URL**, which by default is
+`http://127.0.0.1:8099`, where the SolarNodeOS `sn-pvlib` package runs it. When the Server URL is
+blank, they run their **Command** instead: normally the `ghi-to-poa` or `pv-expected-power` script
+of `sn-pvlib`.
+
+To use the server, run it on the computer running the simulator. It is `sn-pvlib-server.py`, in
+the `def` directory of the `net.solarnetwork.node.datum.filter.pvlib` bundle, with `sn_pvlib.py`
+beside it, in a Python environment with pvlib installed. One server serves both filters:
+
+```sh
+python sn-pvlib-server.py
+```
+
+If the server is not running, or returns an error, the filter logs the error and leaves the datum
+unchanged, like on a node. The Execution Flow shows each request and its result.
+
+The simulator runs a command only when its full path is in the **Allowed Commands** list, on the
+Environment tab of the inputs. Allow only programs you trust, as they run on the computer running
+the simulator. A list of commands to allow in every simulation can also be set when starting the
+simulator, with `--sim.commands.allowed=/path/to/command,/another/command`.
 
 ## Long runs
 

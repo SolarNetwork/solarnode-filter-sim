@@ -730,17 +730,25 @@ export interface ControlInfo {
 	component?: string;
 }
 
-/** An external command a filter asked to run. */
+/**
+ * An external command a filter asked to run, or a pvlib server it posted the
+ * same options to.
+ */
 export interface CommandInfo {
-	/** The command and its arguments. */
+	/**
+	 * The command and its arguments, or for a server, the options it posted as
+	 * `--name value` arguments.
+	 */
 	command: string[];
-	/** `false` if the simulator did not allow the command. */
+	/** `false` if the simulator did not allow the command; `true` for a server. */
 	ran: boolean;
 	/** The command's JSON result, if it succeeded. */
 	result?: Record<string, unknown>;
 	/** Why the command failed, or did not run. */
 	error?: string;
 	durationMicros?: number;
+	/** The URL of the server the options were posted to, in place of a command. */
+	url?: string;
 }
 
 /** One filter invocation while processing a datum. */

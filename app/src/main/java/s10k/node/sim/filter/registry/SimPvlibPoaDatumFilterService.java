@@ -22,7 +22,9 @@ package s10k.node.sim.filter.registry;
 import java.time.InstantSource;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import net.solarnetwork.domain.datum.Datum;
 import net.solarnetwork.node.datum.pvlib.PvlibPoaDatumFilterService;
 import net.solarnetwork.node.service.DatumMetadataService;
 import net.solarnetwork.node.service.MetadataService;
@@ -30,23 +32,25 @@ import net.solarnetwork.service.OptionalService;
 import net.solarnetwork.service.OptionalService.OptionalFilterableService;
 
 /**
- * The POA Calculator filter, running its command through a
- * {@link CommandExecutor}.
+ * The POA Calculator filter, recording its server calls and running its command
+ * through a {@link CommandExecutor}.
  *
  * <p>
- * The executor only runs allowed commands, and records each one. A command
- * timeout of {@code 0} (wait forever) or over
- * {@link #MAX_COMMAND_TIMEOUT_SECONDS} is limited to that maximum, so a command
- * cannot hold up a simulation for long.
+ * Like on a node, the filter posts its options to the pvlib server at its
+ * Server URL, or runs its command when that is blank. The executor records each
+ * server call, and only runs allowed commands, recording each one. A timeout of
+ * {@code 0} (wait forever) or over
+ * {@link SimPvlibSupport#MAX_COMMAND_TIMEOUT_SECONDS} is limited to that
+ * maximum, so a calculation cannot hold up a simulation for long.
  * </p>
  *
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 public class SimPvlibPoaDatumFilterService extends PvlibPoaDatumFilterService {
 
-	/** The longest time the simulator waits for a command, in seconds. */
-	public static final int MAX_COMMAND_TIMEOUT_SECONDS = 60;
+	/** The path of the filter's calculation on the pvlib server. */
+	private static final String SERVER_PATH = "/ghi-to-poa";
 
 	private final CommandExecutor commandExecutor;
 
@@ -73,11 +77,13 @@ public class SimPvlibPoaDatumFilterService extends PvlibPoaDatumFilterService {
 	}
 
 	@Override
+	protected @Nullable Map<String, ?> calculate(Datum datum, Map<String, String> options) {
+		return SimPvlibSupport.calculate(this, SERVER_PATH, commandExecutor, datum, options,
+				super::calculate);
+	}
+
+	@Override
 	protected Map<String, ?> executeCommand(List<String> cmd) {
-		final int timeout = getCommandTimeoutSeconds();
-		if ( timeout < 1 || timeout > MAX_COMMAND_TIMEOUT_SECONDS ) {
-			setCommandTimeoutSeconds(MAX_COMMAND_TIMEOUT_SECONDS);
-		}
 		return commandExecutor.execute(cmd, super::executeCommand);
 	}
 

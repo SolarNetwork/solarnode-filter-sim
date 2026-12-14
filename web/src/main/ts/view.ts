@@ -389,6 +389,22 @@ export function commandLine(command: readonly string[]): string {
 }
 
 /**
+ * Format a pvlib server call like the request a filter posts: the URL, then the
+ * options as a JSON object, by their names without the leading dashes.
+ *
+ * @param url the URL the options were posted to
+ * @param args the options, as `--name value` arguments
+ * @returns the request
+ */
+export function serverRequest(url: string, args: readonly string[]): string {
+	const body: Record<string, string> = {};
+	for (let i = 0; i + 1 < args.length; i += 2) {
+		body[args[i].replace(/^--/, "")] = args[i + 1];
+	}
+	return `POST ${url}\n${JSON.stringify(body, null, 2)}`;
+}
+
+/**
  * Get the file name of a command path.
  *
  * @param command the command path

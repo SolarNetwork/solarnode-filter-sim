@@ -20,20 +20,23 @@
 package s10k.node.sim.filter.registry;
 
 import org.jspecify.annotations.Nullable;
-import net.solarnetwork.node.datum.pvlib.PvlibPoaDatumFilterService;
+import net.solarnetwork.node.datum.pvlib.BasePvlibDatumFilterService;
 import net.solarnetwork.service.DatumFilterService;
 
 /**
- * Check that the POA Calculator filter's command is allowed to run.
+ * Check that a pvlib filter's command is allowed to run, when it runs its
+ * command because its Server URL is blank: the POA Calculator's or the PV
+ * Expected Power Calculator's.
  *
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 public class CommandCheck implements FilterCheck {
 
 	@Override
 	public @Nullable String check(DatumFilterService filter, FilterContext context) {
-		if ( !(filter instanceof PvlibPoaDatumFilterService f) ) {
+		if ( !(filter instanceof BasePvlibDatumFilterService f) || f.getServerUrl() != null ) {
+			// a filter with a server URL never runs its command
 			return null;
 		}
 		final String command = f.getCommand();

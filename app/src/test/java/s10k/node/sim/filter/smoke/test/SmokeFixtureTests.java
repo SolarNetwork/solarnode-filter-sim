@@ -155,8 +155,15 @@ public class SmokeFixtureTests {
 			d.set("output", trace.path("output").path("samples"));
 			ArrayNode commands = JsonNodeFactory.instance.arrayNode();
 			for ( JsonNode s : trace.path("steps") ) {
-				s.path("commands").forEach(c -> commands.addObject()
-						.put("filterId", s.path("filterId").asString()).set("ran", c.path("ran")));
+				s.path("commands").forEach(c -> {
+					ObjectNode command = commands.addObject().put("filterId",
+							s.path("filterId").asString());
+					command.set("ran", c.path("ran"));
+					if ( c.has("url") ) {
+						// a pvlib server call
+						command.set("url", c.path("url"));
+					}
+				});
 			}
 			if ( !commands.isEmpty() ) {
 				d.set("commands", commands);
@@ -350,12 +357,41 @@ public class SmokeFixtureTests {
 		// THEN
 		// @formatter:off
 		then(expected.path("messages").valueStream().map(JsonNode::asString))
-			.as("Only the command that is not allowed is reported")
+			.as("The command that is not allowed")
 			.containsExactly("FilterProblem")
 			;
 		then(expected.path("metrics").size())
 			.as("Two metrics for each datum")
 			.isEqualTo(4)
+			;
+		// @formatter:on
+	}
+
+	@Test
+	public void pvExpectedPower() throws IOException {
+		// GIVEN
+		final String name = "pv-expected-power";
+		JsonNode expected = resource(name + ".expected.json");
+
+		// WHEN
+		simulateFixture(name, expected);
+
+		// THEN
+		// @formatter:off
+		then(expected.path("messages").valueStream().map(JsonNode::asString))
+			.as("The error of the filter whose server is not running")
+			.containsExactly("FilterLog")
+			;
+		then(expected.path("datum").valueStream().map(d -> d.path("output").path("i")))
+			.as("Expected power, and the options passed to the command, of the datum with readings")
+			.filteredOn(i -> i.has("irradiance"))
+			.hasSize(2)
+			.allSatisfy(i -> {
+				then(i.path("watts_expected").asString()).isEqualTo("4321.5");
+				then(i.path("watts_dc_expected").asString()).isEqualTo("4500.25");
+				then(i.path("settingsArgs").asString()).isEqualTo("1");
+				then(i.path("metadataArgs").asString()).isEqualTo("1");
+			})
 			;
 		// @formatter:on
 	}

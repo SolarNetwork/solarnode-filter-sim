@@ -26,24 +26,49 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 /**
  * An external command a filter asked to run, like the POA Calculator filter's
- * pvlib command.
+ * pvlib command, or a pvlib server it posted the same options to.
  *
  * @param command
- *        the command and its arguments
+ *        the command and its arguments, or for a server, the options it posted
+ *        as {@code --name value} arguments
  * @param ran
  *        {@code true} if the command ran, {@code false} if the simulator did
- *        not allow it
+ *        not allow it; always {@code true} for a server
  * @param result
  *        the command's JSON result, or {@code null} if it failed
  * @param error
  *        why the command failed or did not run, or {@code null}
  * @param durationMicros
  *        the time the command took, in microseconds
+ * @param url
+ *        the URL of the server the filter posted the options to, in place of
+ *        running its command, or {@code null} for a command
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CommandInfo(List<String> command, boolean ran, @Nullable Map<String, Object> result,
-		@Nullable String error, long durationMicros) {
+		@Nullable String error, long durationMicros, @Nullable String url) {
+
+	/**
+	 * Constructor for a command.
+	 *
+	 * @param command
+	 *        the command and its arguments
+	 * @param ran
+	 *        {@code true} if the command ran, {@code false} if the simulator
+	 *        did not allow it
+	 * @param result
+	 *        the command's JSON result, or {@code null} if it failed
+	 * @param error
+	 *        why the command failed or did not run, or {@code null}
+	 * @param durationMicros
+	 *        the time the command took, in microseconds
+	 * @since 1.1
+	 */
+	public CommandInfo(List<String> command, boolean ran, @Nullable Map<String, Object> result,
+			@Nullable String error, long durationMicros) {
+		this(command, ran, result, error, durationMicros, null);
+	}
 
 }

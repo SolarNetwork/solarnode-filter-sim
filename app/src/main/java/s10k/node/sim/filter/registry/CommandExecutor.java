@@ -22,17 +22,20 @@ package s10k.node.sim.filter.registry;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Supplier;
+import org.jspecify.annotations.Nullable;
 
 /**
- * API for running the external commands that filters ask to run.
+ * API for running the external commands that filters ask to run, and for the
+ * calls to servers that they make instead.
  *
  * <p>
  * The executor decides whether a command may run, and records what happened.
- * The filter's own code runs the command.
+ * The filter's own code runs the command, or calls the server.
  * </p>
  *
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 public interface CommandExecutor {
 
@@ -59,5 +62,26 @@ public interface CommandExecutor {
 	 * @return {@code true} if the command may run
 	 */
 	boolean isAllowed(String command);
+
+	/**
+	 * Post a filter's options to a server, in place of running its command.
+	 *
+	 * <p>
+	 * A server call is always allowed, as on a node. A filter only logs a
+	 * failed call, so the executor records the error it logs.
+	 * </p>
+	 *
+	 * @param url
+	 *        the URL the options are posted to
+	 * @param options
+	 *        the options, as {@code --name value} arguments
+	 * @param caller
+	 *        the filter's function that calls the server, and returns its
+	 *        result, or {@code null} if the call failed
+	 * @return the result, or {@code null} if the call failed
+	 * @since 1.1
+	 */
+	@Nullable
+	Map<String, ?> post(String url, List<String> options, Supplier<@Nullable Map<String, ?>> caller);
 
 }

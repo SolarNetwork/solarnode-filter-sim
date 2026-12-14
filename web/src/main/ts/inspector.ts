@@ -72,8 +72,14 @@ const VALIDATE_DELAY = 400;
 /** The setting key of a chain's filters. */
 const CHAIN_FILTERS = "transformUids";
 
-/** The setting of a filter's external command, like the POA Calculator's. */
+/** The setting of a filter's external command, like the pvlib filters'. */
 const COMMAND_SETTING = "command";
+
+/**
+ * The setting of a pvlib filter's server, which it posts to in place of running
+ * its command, unless it is blank.
+ */
+const SERVER_URL_SETTING = "serverUrl";
 
 /** The factory UID of the Control Updater filter. */
 const CONTROL_UPDATER_FACTORY_UID =
@@ -439,7 +445,9 @@ export class Inspector {
 	}
 
 	/**
-	 * Get a filter's external command, if it runs one that is not allowed.
+	 * Get a filter's external command, if it runs one that is not allowed. A
+	 * pvlib filter with a Server URL posts to the server, and never runs its
+	 * command.
 	 *
 	 * @returns the command path, or `undefined`
 	 */
@@ -450,6 +458,10 @@ export class Inspector {
 		const filter = this.#ws.filter(node.filterId);
 		const type = filter ? this.#ws.type(filter.factoryUid) : undefined;
 		if (!form || !type?.capabilities?.includes("Commands")) {
+			return undefined;
+		}
+		const server = form.fields.find((f) => f.key === SERVER_URL_SETTING);
+		if (server && (server.value ?? server.defaultValue ?? "").trim()) {
 			return undefined;
 		}
 		const field = form.fields.find((f) => f.key === COMMAND_SETTING);

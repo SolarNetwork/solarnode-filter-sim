@@ -194,7 +194,7 @@ public class SettingsCsvServiceTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "daily-limit-tracking-settings.csv", "main-filter-chain-settings.csv",
-			"peak-tracking-settings.csv" })
+			"peak-tracking-settings.csv", "pvlib-settings.csv" })
 	public void plainExportMatchesNodeExport(String name) {
 		// GIVEN
 		String csv = resource(name);
@@ -214,7 +214,7 @@ public class SettingsCsvServiceTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "daily-limit-tracking-settings.csv", "main-filter-chain-settings.csv",
-			"peak-tracking-settings.csv", "commented-settings.csv" })
+			"peak-tracking-settings.csv", "commented-settings.csv", "pvlib-settings.csv" })
 	public void organizedExportRoundTrip(String name) {
 		// GIVEN
 		SimConfig config = service.importCsv(resource(name)).config();
@@ -312,6 +312,79 @@ public class SettingsCsvServiceTests {
 			.as("Comment lines without empty columns, blank rows as empty lines, and text as a comment")
 			.startsWith(HEADER + "\r\n# First\r\n\r\n#\r\n# Second, part\r\n\r\n"
 					+ "net.solarnetwork.node.datum.samplefilter.expression.1,uid,EXP,,,\r\n")
+			;
+		// @formatter:on
+	}
+
+	@Test
+	public void importPvlib() {
+		// WHEN
+		SettingsImport result = service.importCsv(resource("pvlib-settings.csv"));
+
+		// THEN
+		// @formatter:off
+		final String poa = StandardFilterTypes.PVLIB_POA + ".1";
+		final String expow = StandardFilterTypes.PVLIB_EXPECTED_POWER + ".1";
+		then(result.messages())
+			.as("No problems")
+			.isEmpty()
+			;
+		then(result.config().filtersOrEmpty())
+			.as("Both pvlib filters, in file order")
+			.extracting(FilterConfig::id, FilterConfig::factoryUid)
+			.containsExactly(
+					tuple(expow, StandardFilterTypes.PVLIB_EXPECTED_POWER),
+					tuple(poa, StandardFilterTypes.PVLIB_POA),
+					tuple(MAIN_ID, StandardFilterTypes.CHAIN))
+			;
+		then(filter(result.config(), MAIN_ID))
+			.as("The POA filter, then the expected power filter that reads its POA")
+			.returns(List.of(poa, expow), from(FilterConfig::filterIds))
+			;
+		then(filter(result.config(), expow).settings())
+			.as("Settings kept as they are, including the Server URL the simulator does not use")
+			.hasSize(24)
+			.containsEntry("inverterEfficiencyCurveValue",
+					"10=96.2, 20=97.6, 30=97.9, 50=98.1, 75=98.0, 100=97.8")
+			.containsEntry("lossLowLightPercent", "3")
+			.containsEntry("lossWiringPercent", "2")
+			.containsEntry("poaBackPropertyName", "irradiance_rear")
+			.containsEntry("serverUrl", "http://10.0.0.5:8099")
+			;
+		// @formatter:on
+	}
+
+	@Test
+	public void exportPvlib() {
+		// GIVEN
+		SimConfig config = service.importCsv(resource("pvlib-settings.csv")).config();
+
+		// WHEN
+		SettingsExport result = export(config, Style.Organized);
+
+		// THEN
+		final String expow = StandardFilterTypes.PVLIB_EXPECTED_POWER + ".1,";
+		// @formatter:off
+		then(result.messages())
+			.as("No problems")
+			.isEmpty()
+			;
+		then(result.csv().lines().filter(l -> l.startsWith(expow)).toList())
+			.as("Expected power settings in settings form order, then its FACTORY row")
+			.extracting(l -> l.substring(expow.length(), l.indexOf(',', expow.length())))
+			.containsExactly("uid", "poaPropertyName", "poaBackPropertyName", "lat", "lon",
+					"timeZoneId", "azimuth", "tilt", "bifacial", "pdc0", "gammaPdc", "rackingName",
+					"acRating", "inverterEfficiencyCurveValue", "lossPercent", "lossLowLightPercent",
+					"lossWiringPercent", "serverUrl", "commandTimeoutSeconds", "expressionConfigsCount",
+					"expressionConfigs[0].name", "expressionConfigs[0].datumPropertyTypeKey",
+					"expressionConfigs[0].expression", "expressionConfigs[0].expressionServiceId")
+			;
+		then(result.csv())
+			.as("Curve quoted, as it has commas")
+			.contains(expow + "inverterEfficiencyCurveValue,"
+					+ "\"10=96.2, 20=97.6, 30=97.9, 50=98.1, 75=98.0, 100=97.8\",,,\r\n")
+			.as("Banner names the filter type")
+			.contains("# PV Expected Power Calculator (pvlib): Expected Power")
 			;
 		// @formatter:on
 	}

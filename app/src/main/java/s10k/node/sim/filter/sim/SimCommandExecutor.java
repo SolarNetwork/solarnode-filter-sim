@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import org.jspecify.annotations.Nullable;
 import s10k.node.sim.filter.domain.CommandInfo;
 import s10k.node.sim.filter.registry.CommandExecutor;
@@ -33,14 +34,15 @@ import s10k.node.sim.filter.registry.CommandNotAllowedException;
 
 /**
  * A {@link CommandExecutor} that runs only allowed commands, and reports each
- * command it is asked to run.
+ * command it is asked to run, and each server call.
  *
  * <p>
  * A command is allowed when its path is exactly one of the allowed commands.
+ * Server calls are always allowed, as on a node.
  * </p>
  *
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 public class SimCommandExecutor implements CommandExecutor {
 
@@ -89,6 +91,36 @@ public class SimCommandExecutor implements CommandExecutor {
 					e.getMessage() != null ? e.getMessage() : e.toString(),
 					(System.nanoTime() - start) / 1000L));
 			throw e;
+		}
+	}
+
+	@Override
+	public @Nullable Map<String, ?> post(String url, List<String> options,
+			Supplier<@Nullable Map<String, ?>> caller) {
+		// the filter only logs why a call failed, so catch the error it logs,
+		// still passing it on to the simulation
+		final FilterLogCapture.Sink sink = FilterLogCapture.current();
+		final String[] error = new String[1];
+		FilterLogCapture.capture((err, message) -> {
+			if ( err && error[0] == null ) {
+				error[0] = message;
+			}
+			if ( sink != null ) {
+				sink.logged(err, message);
+			}
+		});
+		final long start = System.nanoTime();
+		Map<String, ?> result = null;
+		try {
+			result = caller.get();
+			return result;
+		} finally {
+			FilterLogCapture.capture(sink);
+			final String msg = (result != null ? null
+					: error[0] != null ? error[0] : "The server returned no result.");
+			report(new CommandInfo(List.copyOf(options), true,
+					result != null ? FilterTracer.sanitize(result) : null, msg,
+					(System.nanoTime() - start) / 1000L, url));
 		}
 	}
 

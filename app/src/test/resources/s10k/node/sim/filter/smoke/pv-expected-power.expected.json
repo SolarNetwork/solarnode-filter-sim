@@ -1,0 +1,87 @@
+{
+  "messages" : [ "FilterLog" ],
+  "stats" : {
+    "processed" : "3",
+    "generated" : "0",
+    "output" : "3",
+    "discarded" : "0"
+  },
+  "datum" : [ {
+    "seq" : "1",
+    "sourceId" : "/weather/1",
+    "steps" : [ "main:Changed", "poa:Changed", "expow:Changed", "expow-meta:Changed", "expow-server:Unchanged" ],
+    "output" : {
+      "i" : {
+        "irradiance" : "500",
+        "irradiance_rear" : "60",
+        "temp" : "12",
+        "wspeed" : "3",
+        "irradiance_poa" : "812.5",
+        "watts_expected" : "4321.5",
+        "settingsArgs" : "1",
+        "watts_dc_expected" : "4500.25",
+        "metadataArgs" : "1"
+      },
+      "s" : {
+        "clipped" : "no"
+      }
+    },
+    "commands" : [ {
+      "filterId" : "poa",
+      "ran" : "true"
+    }, {
+      "filterId" : "expow",
+      "ran" : "true"
+    }, {
+      "filterId" : "expow-meta",
+      "ran" : "true"
+    }, {
+      "filterId" : "expow-server",
+      "ran" : "true",
+      "url" : "http://127.0.0.1:1/pv-expected-power"
+    } ]
+  }, {
+    "seq" : "2",
+    "sourceId" : "/weather/1",
+    "steps" : [ "main:Changed", "poa:Changed", "expow:Changed", "expow-meta:Changed", "expow-server:Unchanged" ],
+    "output" : {
+      "i" : {
+        "irradiance" : "520",
+        "irradiance_rear" : "62",
+        "temp" : "12.5",
+        "wspeed" : "2.5",
+        "irradiance_poa" : "812.5",
+        "watts_expected" : "4321.5",
+        "settingsArgs" : "1",
+        "watts_dc_expected" : "4500.25",
+        "metadataArgs" : "1"
+      },
+      "s" : {
+        "clipped" : "no"
+      }
+    },
+    "commands" : [ {
+      "filterId" : "poa",
+      "ran" : "true"
+    }, {
+      "filterId" : "expow",
+      "ran" : "true"
+    }, {
+      "filterId" : "expow-meta",
+      "ran" : "true"
+    }, {
+      "filterId" : "expow-server",
+      "ran" : "true",
+      "url" : "http://127.0.0.1:1/pv-expected-power"
+    } ]
+  }, {
+    "seq" : "3",
+    "sourceId" : "/meter/1",
+    "steps" : [ "main:Unchanged", "poa:Skipped", "expow:Skipped", "expow-meta:Skipped", "expow-server:Skipped" ],
+    "output" : {
+      "i" : {
+        "watts" : "3000"
+      }
+    }
+  } ]
+}

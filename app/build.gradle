@@ -674,7 +674,10 @@ abstract class NativeSmokeTest extends DefaultTask {
 				d.output = trace.output.samples
 			}
 			def commands = trace.steps.collectMany { s ->
-				(s.commands ?: []).collect { [filterId: s.filterId, ran: it.ran] }
+				// a pvlib server call has its URL
+				(s.commands ?: []).collect { it.url != null
+					? [filterId: s.filterId, ran: it.ran, url: it.url]
+					: [filterId: s.filterId, ran: it.ran] }
 			}
 			if ( commands ) {
 				d.commands = commands

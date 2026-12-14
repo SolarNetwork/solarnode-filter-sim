@@ -1,0 +1,122 @@
+{
+	"config": {
+		"mainChainId": "main",
+		"filters": [
+			{
+				"id": "main",
+				"factoryUid": "net.solarnetwork.node.datum.xform.user",
+				"instanceKey": "Main",
+				"settings": { "uid": "Chain - Main" },
+				"filterIds": ["poa", "expow", "expow-meta", "expow-server"]
+			},
+			{
+				"id": "poa",
+				"factoryUid": "net.solarnetwork.node.datum.filter.pvlib.poa",
+				"instanceKey": "1",
+				"settings": {
+					"uid": "POA",
+					"serverUrl": "",
+					"command": "@FIXTURES@/ghi-to-poa.sh",
+					"lat": "-36.85",
+					"lon": "174.76",
+					"tilt": "30",
+					"azimuth": "0",
+					"timeZoneId": "Pacific/Auckland"
+				}
+			},
+			{
+				"id": "expow",
+				"factoryUid": "net.solarnetwork.node.datum.filter.pvlib.expow",
+				"instanceKey": "1",
+				"settings": {
+					"uid": "Expected Power",
+					"serverUrl": "",
+					"command": "@FIXTURES@/pv-expected-power.sh",
+					"poaPropertyName": "irradiance_poa",
+					"poaBackPropertyName": "irradiance_rear",
+					"lat": "-36.85",
+					"lon": "174.76",
+					"tilt": "30",
+					"azimuth": "0",
+					"timeZoneId": "Pacific/Auckland",
+					"bifacial": "true",
+					"pdc0": "6000",
+					"gammaPdc": "-0.0035",
+					"rackingName": "close_mount_glass_glass",
+					"acRating": "5000",
+					"inverterEfficiency": "0.97",
+					"inverterEfficiencyCurveValue": "10=96.2, 20=97.6, 30=97.9, 50=98.1, 75=98.0, 100=97.8",
+					"lossPercent": "9.61",
+					"lossLowLightPercent": "3",
+					"lossWiringPercent": "2",
+					"expressionConfigsCount": "2",
+					"expressionConfigs[0].name": "settingsArgs",
+					"expressionConfigs[0].datumPropertyTypeKey": "i",
+					"expressionConfigs[0].expressionServiceId": "net.solarnetwork.common.expr.spel.SpelExpressionService",
+					"expressionConfigs[0].expression": "args.contains('--irradiance ' + irradiance) && args.contains('--poa 812.5') && args.contains('--poa-back ' + irradiance_rear) && args.contains('--temp-air ') && args.contains('--wind-speed ') && args.contains('--date 2026-06-01T14:0') && args.contains('+12:00') && args.contains('--pdc0 6000') && args.contains('--gamma-pdc -0.0035') && args.contains('--racking close_mount_glass_glass') && args.contains('--ac-rating 5000') && args.contains('--inverter-efficiency-curve 10=96.2,20=97.6,30=97.9,50=98.1,75=98.0,100=97.8') && !args.contains('--inverter-efficiency ') && args.contains('--loss-percent 9.61') && args.contains('--loss-low-light-percent 3') && args.contains('--loss-wiring-percent 2') ? 1 : 0",
+					"expressionConfigs[1].name": "clipped",
+					"expressionConfigs[1].datumPropertyTypeKey": "s",
+					"expressionConfigs[1].expressionServiceId": "net.solarnetwork.common.expr.spel.SpelExpressionService",
+					"expressionConfigs[1].expression": "clipping ? 'yes' : 'no'"
+				}
+			},
+			{
+				"id": "expow-meta",
+				"factoryUid": "net.solarnetwork.node.datum.filter.pvlib.expow",
+				"instanceKey": "2",
+				"settings": {
+					"uid": "Expected Power Metadata",
+					"serverUrl": "",
+					"command": "@FIXTURES@/pv-expected-power.sh",
+					"useNodeLocation": "true",
+					"metadataPath": "/pm/pv",
+					"powerPropertyName": "watts_dc_expected",
+					"powerResultKey": "p_dc",
+					"expressionConfigsCount": "1",
+					"expressionConfigs[0].name": "metadataArgs",
+					"expressionConfigs[0].datumPropertyTypeKey": "i",
+					"expressionConfigs[0].expressionServiceId": "net.solarnetwork.common.expr.spel.SpelExpressionService",
+					"expressionConfigs[0].expression": "args.contains('--latitude -41.29') && args.contains('--altitude 20') && args.contains('--array-tilt 15') && args.contains('--array-azimuth 180') && args.contains('--pdc0 5000') && args.contains('--inverter-efficiency 0.98') && !args.contains('--poa ') ? 1 : 0"
+				}
+			},
+			{
+				"id": "expow-server",
+				"factoryUid": "net.solarnetwork.node.datum.filter.pvlib.expow",
+				"instanceKey": "3",
+				"settings": {
+					"uid": "Expected Power Server",
+					"serverUrl": "http://127.0.0.1:1",
+					"command": "@FIXTURES@/pv-expected-power.sh",
+					"lat": "-36.85",
+					"lon": "174.76",
+					"pdc0": "6000",
+					"powerPropertyName": "watts_server"
+				}
+			}
+		]
+	},
+	"datum": [
+		{
+			"created": "2026-06-01 02:00:00Z",
+			"sourceId": "/weather/1",
+			"i": { "irradiance": 500, "irradiance_rear": 60, "temp": 12, "wspeed": 3 }
+		},
+		{
+			"created": "2026-06-01 02:01:00Z",
+			"sourceId": "/weather/1",
+			"i": { "irradiance": 520, "irradiance_rear": 62, "temp": 12.5, "wspeed": 2.5 }
+		},
+		{ "created": "2026-06-01 02:02:00Z", "sourceId": "/meter/1", "i": { "watts": 3000 } }
+	],
+	"environment": {
+		"nodeLocation": { "latitude": -41.29, "longitude": 174.78, "elevation": 20 },
+		"datumMetadata": {
+			"/weather/1": {
+				"pm": { "pv": { "pvArrayTilt": 15, "pvArrayAzimuth": 180, "pdc0": 5000, "inverterEfficiency": 0.98 } }
+			}
+		}
+	},
+	"options": {
+		"allowedCommands": ["@FIXTURES@/ghi-to-poa.sh", "@FIXTURES@/pv-expected-power.sh"]
+	}
+}

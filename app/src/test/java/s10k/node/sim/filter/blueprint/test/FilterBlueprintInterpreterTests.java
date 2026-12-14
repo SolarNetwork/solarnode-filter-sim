@@ -64,6 +64,7 @@ import s10k.node.sim.filter.blueprint.MessageSourceDescriptor;
 import s10k.node.sim.filter.blueprint.ServiceKey;
 import s10k.node.sim.filter.domain.FilterCapability;
 import s10k.node.sim.filter.registry.FilterTypeDefinition;
+import s10k.node.sim.filter.registry.SimPvlibExpectedPowerDatumFilterService;
 import s10k.node.sim.filter.registry.SimPvlibPoaDatumFilterService;
 import s10k.node.sim.filter.registry.StandardFilterTypes;
 
@@ -86,15 +87,17 @@ public class FilterBlueprintInterpreterTests {
 	 * The filter classes the simulator substitutes for the blueprint classes,
 	 * by factory UID.
 	 */
-	private static final Map<String, Class<?>> SUBSTITUTED_CLASSES = Map
-			.of(StandardFilterTypes.PVLIB_POA, SimPvlibPoaDatumFilterService.class);
+	private static final Map<String, Class<?>> SUBSTITUTED_CLASSES = Map.of(
+			StandardFilterTypes.PVLIB_POA, SimPvlibPoaDatumFilterService.class,
+			StandardFilterTypes.PVLIB_EXPECTED_POWER, SimPvlibExpectedPowerDatumFilterService.class);
 
 	/**
 	 * The capabilities that cannot be inferred from the services a filter uses,
 	 * by factory UID.
 	 */
-	private static final Map<String, Set<FilterCapability>> NOT_INFERRED_CAPABILITIES = Map
-			.of(StandardFilterTypes.PVLIB_POA, EnumSet.of(FilterCapability.Commands));
+	private static final Map<String, Set<FilterCapability>> NOT_INFERRED_CAPABILITIES = Map.of(
+			StandardFilterTypes.PVLIB_POA, EnumSet.of(FilterCapability.Commands),
+			StandardFilterTypes.PVLIB_EXPECTED_POWER, EnumSet.of(FilterCapability.Commands));
 
 	/** The problems expected from the bundle blueprints. */
 	private static final List<String> EXPECTED_PROBLEMS = List

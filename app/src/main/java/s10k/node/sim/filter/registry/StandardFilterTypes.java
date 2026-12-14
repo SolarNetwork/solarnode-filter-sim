@@ -61,9 +61,10 @@ import s10k.node.sim.filter.domain.FilterCapability;
  * {@code net.solarnetwork.node.datum.filter.standard} bundle, plus the filter
  * chain from the core {@code net.solarnetwork.node} bundle, the Tariff filter
  * from the {@code net.solarnetwork.node.datum.filter.tariff} bundle, the POA
- * Calculator filter from the {@code net.solarnetwork.node.datum.filter.pvlib}
- * bundle, and the Metric Harvester filter from the
- * {@code net.solarnetwork.node.metrics.harvester} bundle.
+ * Calculator and PV Expected Power Calculator filters from the
+ * {@code net.solarnetwork.node.datum.filter.pvlib} bundle, and the Metric
+ * Harvester filter from the {@code net.solarnetwork.node.metrics.harvester}
+ * bundle.
  *
  * <p>
  * Each definition is a port of the filter's wiring in its bundle's
@@ -131,6 +132,9 @@ public final class StandardFilterTypes {
 	/** The POA Calculator (pvlib) Datum Filter factory UID. */
 	public static final String PVLIB_POA = "net.solarnetwork.node.datum.filter.pvlib.poa";
 
+	/** The PV Expected Power Calculator (pvlib) Datum Filter factory UID. */
+	public static final String PVLIB_EXPECTED_POWER = "net.solarnetwork.node.datum.filter.pvlib.expow";
+
 	/** The Metric Harvester Datum Filter factory UID. */
 	public static final String METRIC_HARVESTER = "net.solarnetwork.node.metrics.service.harvester";
 
@@ -166,8 +170,9 @@ public final class StandardFilterTypes {
 	 * property gives, unless the simulator is started with another value.
 	 *
 	 * <p>
-	 * The POA Calculator filter's default command is in its {@code bin}
-	 * directory, where the {@code sn-pvlib} package installs it.
+	 * The default commands of the pvlib filters, the POA Calculator and PV
+	 * Expected Power Calculator, are in its {@code bin} directory, where the
+	 * {@code sn-pvlib} package installs them.
 	 * </p>
 	 */
 	public static final String NODE_HOME = "/var/lib/solarnode";
@@ -184,6 +189,7 @@ public final class StandardFilterTypes {
 	private static final String BASIC_IDENTIFIABLE = "net.solarnetwork.service.support.BasicIdentifiable";
 	private static final String EXPRESSION_CONFIG = "net.solarnetwork.node.service.support.ExpressionConfig";
 	private static final String STD = "net.solarnetwork.node.datum.filter.std.";
+	private static final String PVLIB = "net.solarnetwork.node.datum.pvlib.";
 
 	private StandardFilterTypes() {
 		// not available
@@ -209,8 +215,8 @@ public final class StandardFilterTypes {
 	 * simulator was started with a value.
 	 *
 	 * <p>
-	 * This must happen before any filter class reads it, as the POA
-	 * Calculator's default command is a constant made from it.
+	 * This must happen before any filter class reads it, as the default
+	 * commands of the pvlib filters are constants made from it.
 	 * </p>
 	 */
 	public static void initNodeHome() {
@@ -226,7 +232,7 @@ public final class StandardFilterTypes {
 	 */
 	public static List<FilterTypeDefinition> definitions() {
 		initNodeHome();
-		final List<FilterTypeDefinition> result = new ArrayList<>(18);
+		final List<FilterTypeDefinition> result = new ArrayList<>(20);
 
 		result.add(def(CHAIN, "Datum Filter Chain", DatumFilterChainService.class,
 				messageSource("net.solarnetwork.node.service.support.UserDatumFilterChainService",
@@ -356,14 +362,30 @@ public final class StandardFilterTypes {
 				null, null, Set.of(), _ -> tariffTimeZoneLimitation())
 						.withCheck(new TariffScheduleCheck()));
 
+		// the 2.5.0 blueprint, whose filters start and stop their pvlib server
+		// clients, which the simulator's filters never create
 		result.add(def(PVLIB_POA, "POA Calculator Filter", SimPvlibPoaDatumFilterService.class,
-				messageSource("net.solarnetwork.node.datum.pvlib.PvlibPoaDatumFilterService",
-						EXPRESSION_CONFIG, BASE_FILTER, BASIC_IDENTIFIABLE),
+				messageSource(PVLIB + "PvlibPoaDatumFilterService",
+						PVLIB + "BasePvlibDatumFilterService", EXPRESSION_CONFIG, BASE_FILTER,
+						BASIC_IDENTIFIABLE),
 				ctx -> new SimPvlibPoaDatumFilterService(ctx.clock(), ctx.nodeObjectMapper(),
 						ctx.datumMetadataService(), ctx.serviceTracker(MetadataService.class, false),
 						ctx.commandExecutor()),
-				null, null, EnumSet.of(FilterCapability.Commands),
-				StandardFilterTypes::pvlibTimeoutLimitation).withCheck(new CommandCheck()));
+				StandardFilterTypes::startup, StandardFilterTypes::shutdown,
+				EnumSet.of(FilterCapability.Commands), SimPvlibSupport::limitations)
+						.withCheck(new CommandCheck()));
+
+		result.add(def(PVLIB_EXPECTED_POWER, "PV Expected Power Calculator Filter",
+				SimPvlibExpectedPowerDatumFilterService.class,
+				messageSource(PVLIB + "PvlibExpectedPowerDatumFilterService",
+						PVLIB + "BasePvlibDatumFilterService", EXPRESSION_CONFIG, BASE_FILTER,
+						BASIC_IDENTIFIABLE),
+				ctx -> new SimPvlibExpectedPowerDatumFilterService(ctx.clock(), ctx.nodeObjectMapper(),
+						ctx.datumMetadataService(), ctx.serviceTracker(MetadataService.class, false),
+						ctx.commandExecutor()),
+				StandardFilterTypes::startup, StandardFilterTypes::shutdown,
+				EnumSet.of(FilterCapability.Commands), SimPvlibSupport::limitations)
+						.withCheck(new CommandCheck()));
 
 		result.add(def(METRIC_HARVESTER, "Metric Harvester", MetricHarvesterDatumFilterService.class,
 				messageSource("propertyConfigsItem.",
@@ -376,25 +398,6 @@ public final class StandardFilterTypes {
 				EnumSet.of(FilterCapability.Metrics), null));
 
 		return result;
-	}
-
-	private static @Nullable String pvlibTimeoutLimitation(Map<String, String> settings) {
-		final String value = settings.get("commandTimeoutSeconds");
-		if ( value == null || value.isBlank() ) {
-			return null;
-		}
-		int timeout;
-		try {
-			timeout = Integer.parseInt(value.trim());
-		} catch ( NumberFormatException e ) {
-			return null;
-		}
-		if ( timeout > 0 && timeout <= SimPvlibPoaDatumFilterService.MAX_COMMAND_TIMEOUT_SECONDS ) {
-			return null;
-		}
-		return ("The simulator waits at most %d seconds for the command to finish, so it uses that "
-				+ "instead of the Command Timeout.")
-						.formatted(SimPvlibPoaDatumFilterService.MAX_COMMAND_TIMEOUT_SECONDS);
 	}
 
 	private static String tariffTimeZoneLimitation() {

@@ -49,6 +49,7 @@ import type {
 } from "./model.ts";
 import {
 	commandLine,
+	serverRequest,
 	commandName,
 	controlsTable,
 	datumSourceLabel,
@@ -2797,6 +2798,14 @@ export class ResultsPanel extends EventTarget {
 			);
 		}
 		for (const c of step.commands ?? []) {
+			if (c.url) {
+				chip(
+					`server: ${commandName(c.url)}`,
+					c.error ? "is-removed" : "",
+					c.error ? `POST ${c.url}\n${c.error}` : `POST ${c.url}`,
+				);
+				continue;
+			}
 			chip(
 				`command: ${commandName(c.command[0] ?? "")}${c.ran ? "" : " (not allowed)"}`,
 				c.error ? "is-removed" : "",
@@ -3054,13 +3063,20 @@ export class ResultsPanel extends EventTarget {
 		return section;
 	}
 
-	/** The details of an external command a step asked to run. */
+	/**
+	 * The details of an external command a step asked to run, or of the pvlib
+	 * server it posted to.
+	 */
 	#commandDetails(c: CommandInfo): HTMLElement {
 		const section = element("div", "mt-2");
 		const heading = element(
 			"div",
 			"d-flex align-items-center gap-2 fw-semibold",
-			c.ran ? "Command" : "Command (not allowed)",
+			c.url
+				? "pvlib server"
+				: c.ran
+					? "Command"
+					: "Command (not allowed)",
 		);
 		if (c.ran && c.durationMicros !== undefined) {
 			heading.append(
@@ -3072,7 +3088,7 @@ export class ResultsPanel extends EventTarget {
 			);
 		}
 		const path = c.command[0];
-		if (!c.ran && path) {
+		if (!c.url && !c.ran && path) {
 			const allow = element(
 				"button",
 				"btn btn-outline-secondary btn-sm py-0",
@@ -3090,7 +3106,13 @@ export class ResultsPanel extends EventTarget {
 		}
 		section.append(
 			heading,
-			element("pre", "sim-command mb-1", commandLine(c.command)),
+			element(
+				"pre",
+				"sim-command mb-1",
+				c.url
+					? serverRequest(c.url, c.command)
+					: commandLine(c.command),
+			),
 		);
 		if (c.error) {
 			section.append(element("div", "text-danger-emphasis", c.error));

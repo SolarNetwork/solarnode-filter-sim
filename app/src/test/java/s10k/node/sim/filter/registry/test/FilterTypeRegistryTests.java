@@ -77,7 +77,7 @@ public class FilterTypeRegistryTests {
 		// @formatter:off
 		then(types)
 			.as("All user filters, and the filter chain, are supported")
-			.hasSize(19)
+			.hasSize(20)
 			.allSatisfy(t -> {
 				then(t.name())
 					.as("Name from message source %s", t.factoryUid())

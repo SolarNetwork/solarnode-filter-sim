@@ -326,15 +326,108 @@ public class SettingsFormServiceTests {
 
 		// THEN
 		// @formatter:off
+		then(field(form.fields(), "lat"))
+			.as("Shared setting label from the pvlib base class message source")
+			.returns("Latitude", from(SettingField::label))
+			;
+		then(field(form.fields(), "serverUrl"))
+			.as("Server URL from pvlib 2.5")
+			.returns("Server URL", from(SettingField::label))
+			.returns("http://127.0.0.1:8099", from(SettingField::defaultValue))
+			;
 		then(field(form.fields(), "command"))
 			.as("Default command where the sn-pvlib package installs it on a node")
 			.returns("/var/lib/solarnode/bin/ghi-to-poa", from(SettingField::defaultValue))
 			.returns("Command", from(SettingField::label))
 			;
 		then(field(form.fields(), "commandTimeoutSeconds"))
-			.as("Command timeout from pvlib 2.2")
+			.as("Timeout of the command or server, from pvlib 2.5")
 			.returns("60", from(SettingField::defaultValue))
-			.returns("Command Timeout", from(SettingField::label))
+			.returns("Timeout", from(SettingField::label))
+			;
+		then(form.limitation())
+			.as("No limitation, as the simulator uses the Server URL like a node")
+			.isNull()
+			;
+		// @formatter:on
+	}
+
+	@Test
+	public void poaCalculator_timeoutLimited() {
+		// WHEN
+		SettingsForm form = form(StandardFilterTypes.PVLIB_POA, "uid", "POA", "serverUrl", "",
+				"commandTimeoutSeconds", "0");
+
+		// THEN
+		// @formatter:off
+		then(field(form.fields(), "serverUrl"))
+			.as("Blank Server URL from the settings")
+			.returns("", from(SettingField::value))
+			;
+		then(form.limitation())
+			.as("Waiting forever is limited")
+			.contains("at most 60 seconds", "instead of the Timeout")
+			;
+		// @formatter:on
+	}
+
+	@Test
+	public void expectedPowerCalculator() {
+		// WHEN
+		SettingsForm form = form(StandardFilterTypes.PVLIB_EXPECTED_POWER, "uid", "PV",
+				"inverterEfficiencyCurveValue", "10=96.2, 50=98.1, 100=97.8");
+
+		// THEN
+		// @formatter:off
+		then(keys(form.fields()))
+			.as("The readings, then the array, then the modules and inverter, then the calculation")
+			.containsSubsequence("ghiPropertyName", "poaPropertyName", "poaBackPropertyName",
+					"tempAirPropertyName", "powerPropertyName", "lat", "tilt", "pdc0",
+					"rackingName", "inverterEfficiency", "inverterEfficiencyCurveValue",
+					"lossPercent", "lossLowLightPercent", "lossWiringPercent", "serverUrl",
+					"command", "commandTimeoutSeconds", "powerResultKey")
+			;
+		then(form.fields())
+			.as("Labels from the filter's and the pvlib base class message sources")
+			.filteredOn(f -> List.of("poaBackPropertyName", "lossLowLightPercent",
+					"lossWiringPercent", "inverterEfficiencyCurveValue", "lat", "serverUrl",
+					"commandTimeoutSeconds").contains(f.key()))
+			.extracting(SettingField::key, SettingField::label)
+			.containsExactly(
+					tuple("poaBackPropertyName", "Rear POA Property"),
+					tuple("lat", "Latitude"),
+					tuple("inverterEfficiencyCurveValue", "Inverter Efficiency Curve"),
+					tuple("lossLowLightPercent", "Low-Light Loss Percent"),
+					tuple("lossWiringPercent", "Wiring Loss Percent"),
+					tuple("serverUrl", "Server URL"),
+					tuple("commandTimeoutSeconds", "Timeout"))
+			;
+		then(field(form.fields(), "command"))
+			.as("Default command where the sn-pvlib package installs it on a node")
+			.returns("/var/lib/solarnode/bin/pv-expected-power", from(SettingField::defaultValue))
+			;
+		then(field(form.fields(), "powerPropertyName"))
+			.as("Default power property")
+			.returns("watts_expected", from(SettingField::defaultValue))
+			;
+		then(field(form.fields(), "inverterEfficiencyCurveValue"))
+			.as("Curve value from the settings")
+			.returns("10=96.2, 50=98.1, 100=97.8", from(SettingField::value))
+			;
+		then(field(form.fields(), "rackingName").options())
+			.as("Racking menu titles from the filter's message source")
+			.extracting(SettingOption::value, SettingOption::label)
+			.contains(
+					tuple("open_rack_glass_polymer", "Open rack, glass-polymer modules"),
+					tuple("close_mount_glass_glass", "Close roof mount, glass-glass modules"))
+			;
+		then(form.problems())
+			.as("No problems")
+			.isEmpty()
+			;
+		then(form.limitation())
+			.as("No limitation, as the simulator uses the Server URL like a node")
+			.isNull()
 			;
 		// @formatter:on
 	}

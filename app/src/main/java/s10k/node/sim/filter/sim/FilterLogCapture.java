@@ -48,7 +48,7 @@ import ch.qos.logback.core.spi.FilterReply;
  * </p>
  *
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 public final class FilterLogCapture {
 
@@ -189,6 +189,17 @@ public final class FilterLogCapture {
 				appender.addFilter(filter);
 			}
 		}
+	}
+
+	/**
+	 * Get the receiver of the events the current thread logs.
+	 *
+	 * @return the receiver, or {@code null} if the thread's events are not
+	 *         captured
+	 * @since 1.1
+	 */
+	public static @Nullable Sink current() {
+		return SINK.get();
 	}
 
 	/**

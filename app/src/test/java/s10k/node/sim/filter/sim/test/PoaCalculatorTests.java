@@ -21,6 +21,7 @@ package s10k.node.sim.filter.sim.test;
 
 import static org.assertj.core.api.BDDAssertions.from;
 import static org.assertj.core.api.BDDAssertions.then;
+import static org.assertj.core.api.InstanceOfAssertFactories.list;
 import static org.assertj.core.groups.Tuple.tuple;
 import java.io.IOException;
 import java.io.InputStream;
@@ -53,10 +54,15 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Test cases for simulating the POA Calculator (pvlib) filter, with stand-in
- * scripts for its command.
+ * scripts for its command, and a stand-in pvlib server.
+ *
+ * <p>
+ * The settings blank the Server URL, so the filter runs its command, as on a
+ * node, unless a test gives it a server.
+ * </p>
  *
  * @author matt
- * @version 1.0
+ * @version 1.1
  */
 public class PoaCalculatorTests {
 
@@ -94,6 +100,7 @@ public class PoaCalculatorTests {
 		Map<String, String> s = new LinkedHashMap<>();
 		s.put("uid", "POA");
 		s.put("command", command);
+		s.put("serverUrl", "");
 		s.put("timeZoneId", "UTC");
 		for ( int i = 0; i < more.length; i += 2 ) {
 			s.put(more[i], more[i + 1]);
@@ -142,7 +149,7 @@ public class PoaCalculatorTests {
 		final FilterStep step = poaStep(result);
 		// @formatter:off
 		then(result.messages())
-			.as("No problems")
+			.as("No messages")
 			.isEmpty()
 			;
 		then(step)
@@ -167,7 +174,8 @@ public class PoaCalculatorTests {
 					.containsSubsequence("--latitude", "-36.8")
 					.containsSubsequence("--array-tilt", "30")
 					.containsSubsequence("--irradiance", "500")
-					.containsSubsequence("--date", "2026-06-01T02:00")
+					.as("Date with its offset, from pvlib 2.5")
+					.containsSubsequence("--date", "2026-06-01T02:00Z")
 					.containsSubsequence("--zone", "UTC")
 					;
 				then(c.result())
@@ -307,7 +315,7 @@ public class PoaCalculatorTests {
 			.extracting(SimulationMessage::code, SimulationMessage::filterId)
 			.containsExactly(tuple(SimulationMessage.CODE_FILTER_LOG, "poa"))
 			;
-		then(result.messages().getFirst().message())
+		then(result.messages().getLast().message())
 			.as("Warning text")
 			.contains("No lat/lon available")
 			;
@@ -377,16 +385,154 @@ public class PoaCalculatorTests {
 		// THEN
 		// @formatter:off
 		then(result.messages())
-			.as("Waiting forever is limited")
+			.as("Waiting forever is limited, in the filter's limitation")
 			.singleElement()
 			.returns(SimulationMessage.CODE_FILTER_LIMITATION, from(SimulationMessage::code))
 			.extracting(SimulationMessage::message)
 			.asString()
-			.contains("at most 60 seconds")
+			.contains("at most 60 seconds", "pvlib server or Command")
 			;
 		then(poaStep(result))
 			.as("The command ran")
 			.returns(Status.Changed, from(FilterStep::status))
+			;
+		// @formatter:on
+	}
+
+	@Test
+	public void server() throws IOException {
+		// GIVEN
+		final String cmd = script("ghi-to-poa.sh");
+		try (PvlibServerStub server = new PvlibServerStub("/ghi-to-poa", 200, """
+				{"poa_global":640.5,"poa_direct":400}""")) {
+
+			// WHEN
+			SimulationResult result = engine
+					.simulate(request(located(cmd, "serverUrl", server.url()), null));
+
+			// THEN
+			final FilterStep step = poaStep(result);
+			// @formatter:off
+			then(result.messages())
+				.as("No messages, not even for the command that is not allowed, which does not run")
+				.isEmpty()
+				;
+			then(step)
+				.as("The filter changed the datum")
+				.returns(Status.Changed, from(FilterStep::status))
+				;
+			then(step.output().i())
+				.as("POA from the server result")
+				.containsEntry("irradiance_poa", new BigDecimal("640.5"))
+				;
+			then(step.commands())
+				.as("The server call is recorded in place of a command")
+				.singleElement()
+				.returns(server.url() + "ghi-to-poa", from(CommandInfo::url))
+				.returns(true, from(CommandInfo::ran))
+				.returns(null, from(CommandInfo::error))
+				.satisfies(c -> {
+					then(c.command())
+						.as("The options posted, as command arguments")
+						.containsSubsequence("--latitude", "-36.8")
+						.containsSubsequence("--irradiance", "500")
+						.doesNotContain(cmd)
+						;
+					then(c.result())
+						.as("Server result")
+						.containsEntry("poa_global", new BigDecimal("640.5"))
+						;
+				})
+				;
+			then(server.requests())
+				.as("The filter posted its options once")
+				.singleElement()
+				.returns("POST", from(PvlibServerStub.Request::method))
+				.returns("/ghi-to-poa", from(PvlibServerStub.Request::path))
+				.extracting(r -> JSON.readTree(r.body()))
+				.as("The options without their leading dashes")
+				.satisfies(json -> {
+					then(json.path("latitude").asString())
+						.as("Latitude option")
+						.isEqualTo("-36.8")
+						;
+					then(json.path("irradiance").asString())
+						.as("Irradiance option")
+						.isEqualTo("500")
+						;
+				})
+				;
+			// @formatter:on
+		}
+	}
+
+	@Test
+	public void serverError() throws IOException {
+		// GIVEN
+		final String cmd = script("ghi-to-poa.sh");
+		try (PvlibServerStub server = new PvlibServerStub("/ghi-to-poa", 400, """
+				{"error":"latitude out of range"}""")) {
+
+			// WHEN
+			SimulationResult result = engine
+					.simulate(request(located(cmd, "serverUrl", server.url()), null, cmd));
+
+			// THEN
+			final FilterStep step = poaStep(result);
+			// @formatter:off
+			then(step)
+				.as("Like on a node, the datum is unchanged, and the command does not run")
+				.returns(Status.Unchanged, from(FilterStep::status))
+				.extracting(FilterStep::commands, list(CommandInfo.class))
+				.singleElement()
+				.returns(server.url() + "ghi-to-poa", from(CommandInfo::url))
+				.returns(null, from(CommandInfo::result))
+				.extracting(CommandInfo::error)
+				.asString()
+				.as("The error the filter logged")
+				.contains("status 400: latitude out of range")
+				;
+			then(result.messages())
+				.as("The filter's logged error is reported")
+				.singleElement()
+				.returns(SimulationMessage.CODE_FILTER_LOG, from(SimulationMessage::code))
+				.returns("poa", from(SimulationMessage::filterId))
+				.extracting(SimulationMessage::message)
+				.asString()
+				.contains("status 400: latitude out of range")
+				;
+			// @formatter:on
+		}
+	}
+
+	@Test
+	public void serverNotRunning() throws IOException {
+		// GIVEN
+		final String cmd = script("ghi-to-poa.sh");
+
+		// WHEN
+		SimulationResult result = engine
+				.simulate(request(located(cmd, "serverUrl", "http://127.0.0.1:1"), null, cmd));
+
+		// THEN
+		// @formatter:off
+		then(poaStep(result))
+			.as("Like on a node, the datum is unchanged, and the command does not run")
+			.returns(Status.Unchanged, from(FilterStep::status))
+			.extracting(FilterStep::commands, list(CommandInfo.class))
+			.singleElement()
+			.returns("http://127.0.0.1:1/ghi-to-poa", from(CommandInfo::url))
+			.extracting(CommandInfo::error)
+			.asString()
+			.contains("cannot connect")
+			;
+		then(result.messages())
+			.as("The filter's logged error is reported")
+			.singleElement()
+			.returns(SimulationMessage.CODE_FILTER_LOG, from(SimulationMessage::code))
+			.extracting(SimulationMessage::message)
+			.asString()
+			.contains("http://127.0.0.1:1/ghi-to-poa", "cannot connect")
 			;
 		// @formatter:on
 	}

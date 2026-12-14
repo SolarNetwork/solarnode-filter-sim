@@ -15,6 +15,7 @@
 				"instanceKey": "1",
 				"settings": {
 					"uid": "POA Settings",
+					"serverUrl": "",
 					"command": "@FIXTURES@/ghi-to-poa.sh",
 					"lat": "-36.85",
 					"lon": "174.76",
@@ -41,6 +42,7 @@
 				"instanceKey": "2",
 				"settings": {
 					"uid": "POA Location",
+					"serverUrl": "",
 					"command": "@FIXTURES@/ghi-to-poa.sh",
 					"useNodeLocation": "true",
 					"metadataPath": "/pm/pv",
@@ -58,6 +60,7 @@
 				"instanceKey": "3",
 				"settings": {
 					"uid": "POA Blocked",
+					"serverUrl": "",
 					"command": "@FIXTURES@/not-allowed.sh",
 					"lat": "-36.85",
 					"lon": "174.76",
