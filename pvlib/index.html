@@ -1,0 +1,987 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://solarnetwork.github.io/solarnode-filter-sim/pvlib/">
+      
+      
+        <link rel="prev" href="../controls-and-instructions/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>pvlib filter support - SolarNode Filter Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/sn.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: #cdcdcd; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pvlib-filter-support" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SolarNode Filter Simulator" class="md-header__button md-logo" aria-label="SolarNode Filter Simulator" data-md-component="logo">
+      
+  <img src="../images/solarnode-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SolarNode Filter Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              pvlib filter support
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="amber" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SolarNode Filter Simulator" class="md-nav__button md-logo" aria-label="SolarNode Filter Simulator" data-md-component="logo">
+      
+  <img src="../images/solarnode-icon.svg" alt="logo">
+
+    </a>
+    SolarNode Filter Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-your-bearings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting your bearings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../creating-a-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sharing-a-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing a simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running-a-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../datum-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datum Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controls-and-instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controls and Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pvlib filter support
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pvlib filter support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#set-up-the-pvlib-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the pvlib server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-the-pvlib-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start the pvlib server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-pvlib-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the pvlib filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#set-up-the-pvlib-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the pvlib server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-the-pvlib-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start the pvlib server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-pvlib-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the pvlib filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pvlib-filter-support">pvlib filter support<a class="headerlink" href="#pvlib-filter-support" title="Permanent link">¶</a></h1>
+<p>The <strong>POA Irradiance Calculator (pvlib)</strong> and <strong>PV Expected Power Calculator (pvlib)</strong> filters
+calculate solar irradiance and expected PV power with <a href="https://pvlib-python.readthedocs.io/">pvlib</a>, a Python library for modelling
+solar PV systems. On a SolarNode, these filters send their calculations to a <em>pvlib server</em> that
+runs on the node. The simulator does the same thing, so to use these filters in a simulation, you
+need to run the pvlib server on the computer where you run the simulator.</p>
+<p>This page walks you through it:</p>
+<ol>
+<li><a href="#set-up-the-pvlib-server">Set up the pvlib server</a>. You only need to do this once.</li>
+<li><a href="#start-the-pvlib-server">Start the pvlib server</a> whenever you want to use the pvlib filters,
+   and leave it running while you use the simulator.</li>
+</ol>
+<p>See the SolarNode Handbook's <a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/pvlib-poai/">POA Irradiance Calculator</a> and
+<a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/pvlib-expgen/">PV Expected Generation</a> pages for what the filters do and how to configure them.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the pvlib server is not running, the pvlib filters leave the datum unchanged, just like they
+would on a SolarNode, and the Execution Flow shows an error message that ends with
+<code>cannot connect</code>.</p>
+</div>
+<h2 id="set-up-the-pvlib-server">Set up the pvlib server<a class="headerlink" href="#set-up-the-pvlib-server" title="Permanent link">¶</a></h2>
+<p>Setting up the pvlib server takes these steps:</p>
+<ol>
+<li><strong>Install Python 3.11,</strong> the version of Python that SolarNode uses.</li>
+<li><strong>Create a Python virtual environment named <code>solarnode</code>.</strong> A virtual environment is a folder that
+   holds its own copy of Python and of the libraries you install into it, so they do not affect
+   anything else on your computer.</li>
+<li><strong>Install pvlib into the virtual environment,</strong> with Python's <code>pip</code> installer. This also
+   installs the libraries that pvlib needs, such as pandas and NumPy, so it can take a few minutes.</li>
+<li><strong>Download the pvlib server into the virtual environment's folder.</strong> The server is two files,
+   <code>sn-pvlib-server.py</code> and <code>sn_pvlib.py</code>, which must be in the same folder.</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>These steps use <a href="https://brew.sh/">Homebrew</a> to install Python. If you do not have Homebrew yet, install it
+first by following the instructions on its website.</p>
+<p>Open a terminal window, such as the <strong>Terminal</strong> app on macOS, and run these commands, one at a
+time:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># install Python 3.11</span>
+brew<span class="w"> </span>install<span class="w"> </span>python@3.11
+
+<span class="c1"># create the solarnode Python virtual environment</span>
+python3.11<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/.python/venv/solarnode
+
+<span class="c1"># activate the solarnode Python virtual environment</span>
+<span class="nb">source</span><span class="w"> </span>~/.python/venv/solarnode/bin/activate
+
+<span class="c1"># install pvlib</span>
+pip<span class="w"> </span>install<span class="w"> </span>pvlib
+
+<span class="c1"># go to the solarnode virtual environment's folder</span>
+<span class="nb">cd</span><span class="w"> </span>~/.python/venv/solarnode
+
+<span class="c1"># download the pvlib server</span>
+curl<span class="w"> </span>-LO<span class="w"> </span>https://raw.githubusercontent.com/SolarNetwork/solarnetwork-node/develop/net.solarnetwork.node.datum.filter.pvlib/def/sn-pvlib-server.py
+curl<span class="w"> </span>-LO<span class="w"> </span>https://raw.githubusercontent.com/SolarNetwork/solarnetwork-node/develop/net.solarnetwork.node.datum.filter.pvlib/def/sn_pvlib.py
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>These steps use the <strong>winget</strong> command, which comes with Windows 10 and 11, to install Python.
+If Windows says that <code>winget</code> is not recognized, install Python 3.11 with the Windows installer
+from <a href="https://www.python.org/downloads/windows/">python.org</a> instead.</p>
+<p>Open <strong>PowerShell</strong>, for example by searching for "PowerShell" in the Start menu, and install
+Python. If Windows asks whether to let the installer make changes to your device, choose
+<strong>Yes</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="c"># install Python 3.11</span>
+<span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="o">-exact</span> <span class="p">-</span><span class="n">-id</span> <span class="n">Python</span><span class="p">.</span><span class="n">Python</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">11</span>
+</code></pre></div>
+<p>Then close PowerShell, so that it finds the Python you just installed, open it again, and run
+these commands, one at a time:</p>
+<div class="highlight"><pre><span></span><code><span class="c"># create the solarnode Python virtual environment</span>
+<span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">11</span> <span class="n">-m</span> <span class="n">venv</span> <span class="nv">$HOME</span><span class="p">\.</span><span class="n">python</span><span class="p">\</span><span class="n">venv</span><span class="p">\</span><span class="n">solarnode</span>
+
+<span class="c"># go to the solarnode virtual environment's folder</span>
+<span class="nb">cd </span><span class="nv">$HOME</span><span class="p">\.</span><span class="n">python</span><span class="p">\</span><span class="n">venv</span><span class="p">\</span><span class="n">solarnode</span>
+
+<span class="c"># install pvlib</span>
+<span class="p">.\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">pvlib</span>
+
+<span class="c"># download the pvlib server</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-LO</span> <span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">SolarNetwork</span><span class="p">/</span><span class="n">solarnetwork-node</span><span class="p">/</span><span class="n">develop</span><span class="p">/</span><span class="n">net</span><span class="p">.</span><span class="n">solarnetwork</span><span class="p">.</span><span class="n">node</span><span class="p">.</span><span class="n">datum</span><span class="p">.</span><span class="k">filter</span><span class="p">.</span><span class="n">pvlib</span><span class="p">/</span><span class="n">def</span><span class="p">/</span><span class="n">sn-pvlib-server</span><span class="p">.</span><span class="n">py</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-LO</span> <span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">SolarNetwork</span><span class="p">/</span><span class="n">solarnetwork-node</span><span class="p">/</span><span class="n">develop</span><span class="p">/</span><span class="n">net</span><span class="p">.</span><span class="n">solarnetwork</span><span class="p">.</span><span class="n">node</span><span class="p">.</span><span class="n">datum</span><span class="p">.</span><span class="k">filter</span><span class="p">.</span><span class="n">pvlib</span><span class="p">/</span><span class="n">def</span><span class="p">/</span><span class="n">sn_pvlib</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>On Windows, these steps run the virtual environment's own copy of Python, <code>Scripts\python.exe</code>,
+instead of <em>activating</em> the virtual environment as the macOS and Linux steps do, because
+PowerShell does not allow the activation script to run unless you change its security
+settings.</p>
+</div>
+</div>
+</div>
+<h2 id="start-the-pvlib-server">Start the pvlib server<a class="headerlink" href="#start-the-pvlib-server" title="Permanent link">¶</a></h2>
+<p>Whenever you want to use the pvlib filters in a simulation, start the pvlib server:</p>
+<ol>
+<li><strong>Open a terminal window,</strong> or PowerShell on Windows.</li>
+<li><strong>Start the pvlib server,</strong> with the Python of the <code>solarnode</code> virtual environment. The
+   <code>--idle-timeout 0</code> option keeps the server running until you stop it. Without it, the server
+   stops by itself after 30 minutes without a request.</li>
+<li><strong>Leave the window open</strong> while you use the simulator. When the server starts, it prints a line
+   that starts with <code>INFO listening on 127.0.0.1:8099</code>, and then it waits for the simulator's
+   requests, without printing anything more.</li>
+<li><strong>To stop the server,</strong> press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> in its window, or close the window.</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">macOS and Linux</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># activate the solarnode Python virtual environment</span>
+<span class="nb">source</span><span class="w"> </span>~/.python/venv/solarnode/bin/activate
+
+<span class="c1"># start the pvlib server</span>
+python<span class="w"> </span>~/.python/venv/solarnode/sn-pvlib-server.py<span class="w"> </span>--idle-timeout<span class="w"> </span><span class="m">0</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c"># go to the solarnode virtual environment's folder</span>
+<span class="nb">cd </span><span class="nv">$HOME</span><span class="p">\.</span><span class="n">python</span><span class="p">\</span><span class="n">venv</span><span class="p">\</span><span class="n">solarnode</span>
+
+<span class="c"># start the pvlib server</span>
+<span class="p">.\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">sn-pvlib-server</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-idle-timeout</span> <span class="n">0</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>To check that the server is running, open <a href="http://127.0.0.1:8099/health">http://127.0.0.1:8099/health</a> in your browser. It shows
+the server's status, <code>"status": "ok"</code>, followed by the versions of Python and of the libraries it
+uses.</p>
+<p>The server only accepts requests from programs on the same computer, so the simulator and the
+server must run on the same computer.</p>
+<h2 id="using-the-pvlib-filters">Using the pvlib filters<a class="headerlink" href="#using-the-pvlib-filters" title="Permanent link">¶</a></h2>
+<p>Each pvlib filter's <strong>Server URL</strong> setting is <code>http://127.0.0.1:8099</code> by default, which is where the
+pvlib server listens, so you do not need to change it. When you run a simulation, each step of a
+pvlib filter shows a <code>server: ghi-to-poa</code> or <code>server: pv-expected-power</code> chip, and the step's
+details show the request the filter sent to the server, and the server's result.</p>
+<p>If you leave the <strong>Server URL</strong> empty, the filter runs its <strong>Command</strong> instead, like a SolarNode
+does. That takes a different setup, which this page does not cover.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
+<dl>
+<dt><code>brew: command not found</code></dt>
+<dd>Homebrew is not installed. Install it by following the instructions on the <a href="https://brew.sh/">Homebrew</a>
+website, then open a new terminal window and try again.</dd>
+<dt><code>py</code> is not recognized (Windows)</dt>
+<dd>PowerShell does not know about the Python you installed yet. Close PowerShell, open it again,
+and try again.</dd>
+<dt><code>ModuleNotFoundError: No module named 'pvlib'</code></dt>
+<dd>The server was started with a Python that is not the <code>solarnode</code> virtual environment's. On
+macOS and Linux, run the <code>source</code> command to activate the virtual environment first. On
+Windows, start the server with <code>.\Scripts\python.exe</code> in the virtual environment's folder.</dd>
+<dt><code>ModuleNotFoundError: No module named 'sn_pvlib'</code></dt>
+<dd>The <code>sn_pvlib.py</code> file is missing from the virtual environment's folder. Run its download
+command again.</dd>
+<dt><code>ERROR cannot listen on 127.0.0.1:8099</code></dt>
+<dd>Another program is using the server's port, and the rest of the message says why, for example
+<code>Address already in use</code>. Often that other program is a pvlib server that is already running,
+perhaps in another window, which the simulator can use instead. Otherwise, start the server
+with another port, for example by adding <code>--port 8100</code> to the start command, and change each
+pvlib filter's <strong>Server URL</strong> to <code>http://127.0.0.1:8100</code> to match.</dd>
+<dt>The Execution Flow shows an error that ends with <code>cannot connect</code></dt>
+<dd>The pvlib server is not running, or it is not listening at the filter's <strong>Server URL</strong>. Start
+the server, and run the simulation again.</dd>
+</dl>
+<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">¶</a></h2>
+<p>From time to time, you can update pvlib to its latest version, and download the latest pvlib
+server. Stop the server first, if it is running, and then start it again afterwards.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">macOS and Linux</label><label for="__tabbed_3_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># activate the solarnode Python virtual environment</span>
+<span class="nb">source</span><span class="w"> </span>~/.python/venv/solarnode/bin/activate
+
+<span class="c1"># update pvlib</span>
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pvlib
+
+<span class="c1"># go to the solarnode virtual environment's folder</span>
+<span class="nb">cd</span><span class="w"> </span>~/.python/venv/solarnode
+
+<span class="c1"># download the pvlib server again</span>
+curl<span class="w"> </span>-LO<span class="w"> </span>https://raw.githubusercontent.com/SolarNetwork/solarnetwork-node/develop/net.solarnetwork.node.datum.filter.pvlib/def/sn-pvlib-server.py
+curl<span class="w"> </span>-LO<span class="w"> </span>https://raw.githubusercontent.com/SolarNetwork/solarnetwork-node/develop/net.solarnetwork.node.datum.filter.pvlib/def/sn_pvlib.py
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c"># go to the solarnode virtual environment's folder</span>
+<span class="nb">cd </span><span class="nv">$HOME</span><span class="p">\.</span><span class="n">python</span><span class="p">\</span><span class="n">venv</span><span class="p">\</span><span class="n">solarnode</span>
+
+<span class="c"># update pvlib</span>
+<span class="p">.\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-upgrade</span> <span class="n">pvlib</span>
+
+<span class="c"># download the pvlib server again</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-LO</span> <span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">SolarNetwork</span><span class="p">/</span><span class="n">solarnetwork-node</span><span class="p">/</span><span class="n">develop</span><span class="p">/</span><span class="n">net</span><span class="p">.</span><span class="n">solarnetwork</span><span class="p">.</span><span class="n">node</span><span class="p">.</span><span class="n">datum</span><span class="p">.</span><span class="k">filter</span><span class="p">.</span><span class="n">pvlib</span><span class="p">/</span><span class="n">def</span><span class="p">/</span><span class="n">sn-pvlib-server</span><span class="p">.</span><span class="n">py</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-LO</span> <span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">SolarNetwork</span><span class="p">/</span><span class="n">solarnetwork-node</span><span class="p">/</span><span class="n">develop</span><span class="p">/</span><span class="n">net</span><span class="p">.</span><span class="n">solarnetwork</span><span class="p">.</span><span class="n">node</span><span class="p">.</span><span class="n">datum</span><span class="p">.</span><span class="k">filter</span><span class="p">.</span><span class="n">pvlib</span><span class="p">/</span><span class="n">def</span><span class="p">/</span><span class="n">sn_pvlib</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="removing">Removing<a class="headerlink" href="#removing" title="Permanent link">¶</a></h2>
+<p>To remove everything this page set up, stop the server, and delete the <code>solarnode</code> virtual
+environment's folder. If nothing else on your computer uses Python 3.11, you can uninstall it too.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">macOS and Linux</label><label for="__tabbed_4_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># delete the solarnode Python virtual environment</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>~/.python/venv/solarnode
+
+<span class="c1"># uninstall Python 3.11 (optional)</span>
+brew<span class="w"> </span>uninstall<span class="w"> </span>python@3.11
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c"># delete the solarnode Python virtual environment</span>
+<span class="nb">Remove-Item</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="nv">$HOME</span><span class="p">\.</span><span class="n">python</span><span class="p">\</span><span class="n">venv</span><span class="p">\</span><span class="n">solarnode</span>
+
+<span class="c"># uninstall Python 3.11 (optional)</span>
+<span class="n">winget</span> <span class="n">uninstall</span> <span class="p">-</span><span class="o">-exact</span> <span class="p">-</span><span class="n">-id</span> <span class="n">Python</span><span class="p">.</span><span class="n">Python</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">11</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../js/open_in_new_tab.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -26,7 +26,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -483,6 +483,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../datum-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datum Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../controls-and-instructions/" class="md-nav__link">
         
   
@@ -491,6 +518,33 @@
     
   
     Controls and Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pvlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pvlib filter support
   
 
     
@@ -617,7 +671,8 @@ and click the <strong>Export to file</strong> button to download the node's sett
 <p>The exported file will include all of SolarNode's settings. The SolarNode Filter Simulator will
 ignore non-filter settings so you do not have to worry about any other settings are included in the
 export, <strong>except</strong> for some controls and Control Conductors, which the Simulator adds to the
-<strong>Controls</strong> tab:</p>
+<strong>Controls</strong> tab, and the <a href="../datum-sources/">datum sources</a> it supports, which it adds to the
+<strong>Datum Sources</strong> tab:</p>
 <ul>
 <li>Each <a href="https://solarnetwork.github.io/solarnode-handbook/users/controls/modbus/">Modbus</a> or <a href="https://solarnetwork.github.io/solarnode-handbook/users/controls/bacnet/">BACnet</a> Control becomes a control of its type,
   without a starting value, which publishes a datum every time it is set. A Modbus control keeps
@@ -626,15 +681,22 @@ export, <strong>except</strong> for some controls and Control Conductors, which 
   <code>false</code>, which publishes a datum every time it is set, with its datum property name and type. Input controls are not supported.</li>
 <li>Each Mock Control becomes a control with its type and initial value, which publishes a datum when
   its value changes.</li>
+<li>Each <a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.opmode#operational-mode-switch">Operational Mode Switch</a> becomes an Operational Mode Switch control of its
+  mode, which publishes a datum when its value changes.</li>
 <li>Any <a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-sources/control/">Control Datum Sources</a> are used to decide whether each control publishes at all,
   and whether its datum are persisted. A file without Control Datum Sources publishes every
   control's datum, without persisting them, like a Control Datum Source with its default settings.</li>
 <li>Each <a href="https://solarnetwork.github.io/solarnode-handbook/users/controls/conductor/">Control Conductor</a> keeps its settings.</li>
+<li>Each Fixed Data, Mock Battery, Mock Energy Meter, and Time-based Tariff datum source keeps its
+  settings. Settings from SolarNode 1.x, like <code>triggerCronExpression</code>, are changed to their current
+  names, like <code>schedule</code>, so the datum source's card shows them.</li>
+<li>Each <a href="../datum-sources/#operational-mode-invokers">Operational Mode Invoker</a> keeps its settings.</li>
 </ul>
-<p>When you add a file to a simulation, its controls replace those with the same control ID, and its
-conductors those with the same Service Name. When you replace the simulation with a file that has
-controls or conductors, they replace all of them. <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span> does not undo changes to the
-<strong>Controls</strong> tab. Exports include only the filter settings.</p>
+<p>When you add a file to a simulation, its controls replace those with the same control ID, its
+conductors those with the same Service Name, and its datum sources those of the same type and
+instance ID. When you replace the simulation with a file that has controls, conductors, or datum
+sources, they replace all of them. <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span> does not undo changes to the <strong>Controls</strong> and
+<strong>Datum Sources</strong> tabs. Exports include only the filter settings.</p>
 <p>Now in the Simulator, click on the <strong>Import settings</strong> button in the <a href="../getting-your-bearings/#action-pane">Action pane</a>
 and select the file you exported from SolarNode.</p>
 <figure>
@@ -663,6 +725,8 @@ key.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -695,10 +759,10 @@ key.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../js/open_in_new_tab.js"></script>
       

@@ -1,0 +1,849 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://solarnetwork.github.io/solarnode-filter-sim/datum-sources/">
+      
+      
+        <link rel="prev" href="../running-a-simulation/">
+      
+      
+        <link rel="next" href="../controls-and-instructions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Datum Sources - SolarNode Filter Simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/sn.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: #cdcdcd; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#datum-sources" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SolarNode Filter Simulator" class="md-header__button md-logo" aria-label="SolarNode Filter Simulator" data-md-component="logo">
+      
+  <img src="../images/solarnode-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SolarNode Filter Simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Datum Sources
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="amber" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SolarNode Filter Simulator" class="md-nav__button md-logo" aria-label="SolarNode Filter Simulator" data-md-component="logo">
+      
+  <img src="../images/solarnode-icon.svg" alt="logo">
+
+    </a>
+    SolarNode Filter Simulator
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-your-bearings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting your bearings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../creating-a-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sharing-a-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing a simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running-a-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datum Sources
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datum Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-datum-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a datum source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-with-datum-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running with datum sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mock-battery-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mock Battery controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-mode-invokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Mode Invokers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-datum-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom datum sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controls-and-instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controls and Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pvlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pvlib filter support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-datum-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a datum source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-with-datum-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running with datum sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mock-battery-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mock Battery controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-mode-invokers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Mode Invokers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#custom-datum-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom datum sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="datum-sources">Datum Sources<a class="headerlink" href="#datum-sources" title="Permanent link">¶</a></h1>
+<p>On a SolarNode, <a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-sources/">Datum Sources</a> read data from devices like meters and power
+inverters, on a schedule, and add the datum they create to the Datum Queue. A simulation can
+include simulated datum sources, which provide datum instead of, or as well as, the datum you enter
+on the <a href="../getting-your-bearings/#setup-pane">Setup</a> pane's <strong>Datum</strong> tab.</p>
+<h2 id="adding-a-datum-source">Adding a datum source<a class="headerlink" href="#adding-a-datum-source" title="Permanent link">¶</a></h2>
+<p>Datum sources are configured on the Setup pane's <strong>Datum Sources</strong> tab. Use <strong>Add a datum source</strong>
+to add one of these types:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-sources/fixed/">Fixed Data</a></td>
+<td style="text-align: left;">A datum with the property values you set.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.battery.mock">Mock Battery</a></td>
+<td style="text-align: left;">A battery that charges and discharges at a target power rate, which you can change with its controls.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.energymeter.mock">Mock Energy Meter</a></td>
+<td style="text-align: left;">An AC energy meter, with optional random deviations in its readings.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.tou">Time-based Tariff Datum Source</a></td>
+<td style="text-align: left;">The rates of a time-based tariff schedule, from metadata.</td>
+</tr>
+</tbody>
+</table>
+<p>Each datum source is a card with the same settings SolarNode provides. Its header shows the type,
+the Service Name (or else the Source ID), and the schedule. Click the header to show or hide its
+settings.</p>
+<p>The <strong>Schedule</strong> is a cron expression, like <code>0 * * * * ?</code> to poll at the start of every minute, or
+a number of milliseconds between polls, like <code>30000</code> to poll every 30 seconds.</p>
+<p>Importing a SolarNode settings CSV file also adds its datum sources of these types, and its
+<a href="#operational-mode-invokers">Operational Mode Invokers</a>, to the tab, with their settings. See
+<a href="../creating-a-simulation/">Creating a simulation</a> for how the import adds or replaces them.
+Exports never include datum sources.</p>
+<h2 id="running-with-datum-sources">Running with datum sources<a class="headerlink" href="#running-with-datum-sources" title="Permanent link">¶</a></h2>
+<p>The simulation polls each datum source on its schedule, on the simulated clock, from the first
+datum until the simulation ends. The Datum Queue then processes each polled datum like any other
+datum. A run without any input datum starts at the Environment tab's <strong>Start Date</strong> (or now), and
+runs for its <strong>Keep Running After the Last Datum</strong> time, which must then be more than 0.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>A datum source that polls every minute needs a <strong>Keep Running After the Last Datum</strong> time of
+more than a minute to be polled more than once.</p>
+</div>
+<p>Each datum source is drawn on the <a href="../getting-your-bearings/#canvas">Canvas</a> as a round node below
+and left of the Main chain, named by its Service Name (or else its Source ID), with a line into the
+Main chain. Its tooltip gives its type, Source ID, and schedule, and clicking it shows its card.</p>
+<p>In the Execution Flow, a polled datum reads like <code>Polled from "Meter" (Mock Energy Meter)</code>, or
+<code>Polled from datum source 2 (Mock Energy Meter)</code> for a datum source without a Service Name, and its
+route on the Canvas starts at its datum source. After a run, each datum source's card and node show
+how many datum it polled, and clicking a message about a datum source shows its card. While routes
+are shown, pointing at a datum source's node (or at the <strong>Static</strong> node of the Datum input)
+highlights the routes of the datum that started there, and dims the others.</p>
+<h2 id="mock-battery-controls">Mock Battery controls<a class="headerlink" href="#mock-battery-controls" title="Permanent link">¶</a></h2>
+<p>A Mock Battery's <strong>Target Power Rate Control ID</strong> and <strong>SOC Control ID</strong> settings make it a
+<a href="https://solarnetwork.github.io/solarnode-handbook/users/controls/">control</a> provider: filters like the Control Updater, the Instructor, and Control
+Conductor tasks can set its target power rate (limited to its maximum charge or discharge rate) or
+its state of charge. Its card lists its control IDs, which the other control ID choices then offer
+too, and its <strong>Publish</strong> and <strong>Persist</strong> settings decide whether a control publishes a datum when
+its value changes, like the <a href="../controls-and-instructions/#control-publish-mode">Controls tab's</a>.</p>
+<p>A control set shows in the step's control chip, like <code>control: /bat/rate 0 → 1000 (asked 5000)</code>
+when the battery limited the rate it was asked for.</p>
+<h2 id="operational-mode-invokers">Operational Mode Invokers<a class="headerlink" href="#operational-mode-invokers" title="Permanent link">¶</a></h2>
+<p>An <a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.opmode">Operational Mode Invoker</a> polls datum sources on schedules of its own while an
+<a href="https://solarnetwork.github.io/solarnode-handbook/users/op-modes/">operational mode</a> is active, as well as their own schedules: for example, to read a
+meter every 5 seconds while a <code>boost</code> mode is active. Add one with <strong>Add a datum source</strong> →
+<strong>Operational Mode Invoker</strong>. Its card has the same settings SolarNode provides:</p>
+<ul>
+<li><strong>Mode</strong>: the operational mode that makes the invoker active.</li>
+<li><strong>Data Source Configurations</strong>: each one matches datum sources by <strong>Service Name</strong>, <strong>Service
+  Group</strong>, or <strong>Datum Type</strong> (any of them, when blank), and polls them on its <strong>Schedule</strong>. Unlike
+  a datum source's schedule, a plain number here is a number of <strong>seconds</strong> between polls.
+  The <strong>Service Name</strong>'s Choose menu lists the datum sources' Service Names.</li>
+</ul>
+<p>The invoker hears every change of the active modes, whatever made it: the Environment tab's
+<strong>Starting Operational Modes</strong>, an Operational Mode filter, an <code>EnableOperationalModes</code>
+instruction, or a mode that expires. A mode that expires is noticed up to 20 seconds late, as on a
+node.</p>
+<p>In the Execution Flow, a datum an invoker polled reads like <code>Polled from "Meter" (Mock Energy
+Meter) by "Boost" (Operational Mode Invoker)</code>, and its route on the Canvas starts at the datum
+source. Invokers are not drawn on the Canvas. The simulation warns about an invoker without a
+mode, a configuration with no valid schedule or that matches no datum source, and tells you when
+an invoker never polled.</p>
+<h2 id="custom-datum-sources">Custom datum sources<a class="headerlink" href="#custom-datum-sources" title="Permanent link">¶</a></h2>
+<p>When the simulator was started with custom filters (see the README's <em>Custom filters</em>), the
+datum sources of those bundles appear under <strong>Custom</strong> in the <strong>Add a datum source</strong> menu, and
+work like the others, including multi datum sources, whose polls return several datum at once
+(often one per source ID). A custom datum source that needs a service the simulator does not have,
+such as a Modbus network, is not available; the simulator's startup message, and the message
+after <strong>Reload</strong> above the Filters palette, say why.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../js/open_in_new_tab.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

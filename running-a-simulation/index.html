@@ -11,14 +11,14 @@
         <link rel="prev" href="../sharing-a-simulation/">
       
       
-        <link rel="next" href="../controls-and-instructions/">
+        <link rel="next" href="../datum-sources/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -26,7 +26,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -447,6 +447,61 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#progress-and-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Progress and Cancel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datum-routes-of-large-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datum routes of large results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-datum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloading datum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#generated-datum" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -483,6 +538,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../datum-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datum Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../controls-and-instructions/" class="md-nav__link">
         
   
@@ -491,6 +573,33 @@
     
   
     Controls and Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pvlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pvlib filter support
   
 
     
@@ -534,6 +643,61 @@
     <span class="md-ellipsis">
       
         Simulation result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progress-and-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Progress and Cancel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datum-routes-of-large-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datum routes of large results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-datum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloading datum
       
     </span>
   </a>
@@ -611,6 +775,58 @@ of what you are seeing:</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/example-downsample-annotated%402x.png" data-title="Example simulation, annotated." data-desc-position="bottom"><img alt="Example simulation, annotated." src="../images/example-downsample-annotated%402x.png" width="1920"></a></p>
 </figure>
+<h2 id="progress-and-cancel">Progress and Cancel<a class="headerlink" href="#progress-and-cancel" title="Permanent link">¶</a></h2>
+<p>When a simulation takes more than a second, the Execution Flow shows a progress bar with the
+number of datum processed, the simulated time reached, and a <strong>Cancel</strong> button. Cancelling keeps
+the datum processed so far, with a message saying the run was cancelled.</p>
+<h2 id="long-runs">Long runs<a class="headerlink" href="#long-runs" title="Permanent link">¶</a></h2>
+<p>A simulation processes up to its <strong>Maximum Datum</strong>, on the <strong>Environment</strong> tab (1,000 when it is
+blank). To simulate a day or more of <a href="../datum-sources/">datum sources</a>, raise it and set
+<strong>Keep Running After the Last Datum</strong> to a duration, like <code>90</code> (seconds), <code>15m</code>, <code>24h</code>, <code>7d</code>, or
+<code>PT24H</code>.</p>
+<p>When a result has more than 200 datum, the Execution Flow shows a list of the datum in place of
+their cards. Narrow the list by one or more source IDs, by a time range (like <code>2025-10-01 12:00</code>,
+in the simulation's time zone), and with the outcome pills, or type a datum number to go to it.
+Click a datum to see its card below the list, with how it went through the filters.</p>
+<h2 id="datum-routes-of-large-results">Datum routes of large results<a class="headerlink" href="#datum-routes-of-large-results" title="Permanent link">¶</a></h2>
+<p>When a result has more than 20 datum, the Canvas shows the routes of only the datum you select.
+Click a datum (its card header, or its row in the list) to select it, and click it again to
+unselect it. Selecting a datum opens its card; hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) as you click
+its header to select or unselect it and leave the card as it is. You can select any number of datum, and they stay selected when you filter the
+Execution Flow. In the list, the arrow keys show the route of each datum they reach, without
+selecting it, and <strong>Space</strong> selects it. The datum bar shows how many datum are selected, and
+<strong>Clear selection</strong> unselects them all, even those the filters hide.</p>
+<h2 id="time-zone">Time zone<a class="headerlink" href="#time-zone" title="Permanent link">¶</a></h2>
+<p>The Execution Flow shows every date as a local date and time in the simulation's <strong>Time Zone</strong>,
+from the <strong>Environment</strong> tab, and says which zone that is before the datum. Its <strong>Show in UTC</strong>
+button switches the dates to UTC, and back. The Time Zone also applies to the <strong>Start Date</strong> and
+the list's time range. When it is blank, it is the simulator's own time zone, which the
+simulation itself always runs in: cron schedules, tariff schedules, and expression date functions
+like <code>today()</code> use it. Downloaded datum have UTC dates, whatever the Time Zone.</p>
+<h2 id="downloading-datum">Downloading datum<a class="headerlink" href="#downloading-datum" title="Permanent link">¶</a></h2>
+<p>The download menu in the Execution Flow header saves the datum of a run, to review or chart them
+elsewhere. It has two kinds of datum:</p>
+<ul>
+<li><strong>Output datum:</strong> the datum the filters output, which a node persists.</li>
+<li><strong>Input datum:</strong> each datum as it entered the Datum Queue, before the filters.</li>
+</ul>
+<p>Each comes in three formats:</p>
+<ul>
+<li><strong>JSON:</strong> a JSON file in the format of the <strong>Datum</strong> input, so you can paste the datum back in.</li>
+<li><strong>CSV:</strong> one CSV file of every datum, like SolarNetwork's datum stream CSV.</li>
+<li><strong>CSV per source ID:</strong> a zip archive of one CSV file per source ID, named after it (<code>/meter/1</code>
+  is <code>meter_1.csv</code>).</li>
+</ul>
+<p>The CSV columns are <code>ts</code> (the date, in UTC), <code>nodeId</code>, <code>sourceId</code>, then a column for each
+property, and <code>tags</code>, with the datum's tags separated by commas. The property columns are the
+instantaneous properties, then the accumulating, then the status, in the order the datum first
+have them. A property has the same column for every source ID, and a property name used by two
+types has one column. In a zip archive, each file has only the columns of its own source ID's
+datum.</p>
+<p>The <code>nodeId</code> column is the <strong>Node ID</strong> at the top of the <strong>Environment</strong> tab, <code>1</code> unless you
+change it. The simulator uses it only for these downloads.</p>
+<p>The simulator keeps the last three runs, so download a run's datum before running three more.
+A report of a long run has only the datum you have looked at, up to 200.</p>
 <h2 id="generated-datum">Generated datum<a class="headerlink" href="#generated-datum" title="Permanent link">¶</a></h2>
 <p>Some filters like <a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/split/">Split</a> generate <em>new</em> datum. These datum are added to SolarNode's
 <a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/#datum-queue">Datum Queue</a> and then processed like any other datum, running through the
@@ -657,6 +873,8 @@ debug mode, the <strong>Instructions</strong> tab shows the instructions waiting
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -689,10 +907,10 @@ debug mode, the <strong>Instructions</strong> tab shows the instructions waiting
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../js/open_in_new_tab.js"></script>
       

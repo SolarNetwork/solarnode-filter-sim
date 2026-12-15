@@ -8,15 +8,17 @@
         <link rel="canonical" href="https://solarnetwork.github.io/solarnode-filter-sim/controls-and-instructions/">
       
       
-        <link rel="prev" href="../running-a-simulation/">
+        <link rel="prev" href="../datum-sources/">
       
+      
+        <link rel="next" href="../pvlib/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -24,7 +26,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -398,6 +400,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../datum-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datum Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -495,6 +524,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#operational-mode-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Mode Switches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#control-conductors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -542,6 +582,33 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pvlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pvlib filter support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -600,6 +667,17 @@
     <span class="md-ellipsis">
       
         Control publish mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-mode-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Mode Switches
       
     </span>
   </a>
@@ -680,7 +758,8 @@
 <h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">¶</a></h2>
 <p>A <a href="https://solarnetwork.github.io/solarnode-handbook/users/controls/">Control</a> represents a value that can be changed in SolarNode. Simulated
 controls can be configured on the <a href="../getting-your-bearings/#setup-pane">Setup</a> pane's <strong>Controls</strong>
-tab. Each control has a Control ID, type, starting value, datum property, and a Publish setting.</p>
+tab. Each control has a Control ID, kind, type, starting value, datum property, and a Publish
+setting.</p>
 <h3 id="control-datum-property">Control datum property<a class="headerlink" href="#control-datum-property" title="Permanent link">¶</a></h3>
 <p>A datum a control publishes has its value in a <code>val</code> status property, and a number value also in a
 <code>v</code> instantaneous property, the default for SolarNode controls. Some controls, like the Modbus and GPIO
@@ -717,6 +796,17 @@ datum.</p>
 <p>A generated datum is not persisted unless you turn on <strong>Persist</strong>. After a run, the Execution Flow's
 final state lists each control's value, and <strong>Use the final values</strong> copies them into the
 Controls tab, to continue from there in the next run.</p>
+<h3 id="operational-mode-switches">Operational Mode Switches<a class="headerlink" href="#operational-mode-switches" title="Permanent link">¶</a></h3>
+<p>Set a control's <strong>Kind</strong> to <strong>Operational Mode Switch</strong> for a simulated <a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.opmode#operational-mode-switch">Operational Mode
+Switch</a>: a Boolean control whose value is whether its <strong>Operational Mode</strong> is active.
+Setting the control to <code>true</code> enables the mode, and setting it to <code>false</code> disables it. The switch's
+value also follows its mode when anything else changes the mode, such as an
+<a href="https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/op-mode/">Operational Mode</a> filter or an <code>EnableOperationalModes</code> instruction.</p>
+<p>A switch publishes a datum each time its value changes (<strong>Publish</strong> is <strong>Never</strong> or <strong>On change</strong>),
+whatever changed its mode. A mode that expires is found by SolarNode's operational modes service
+every 20 seconds, so the switch publishes up to 20 seconds after the mode's expiration date. The
+<strong>Starting Operational Modes</strong> on the Environment tab are the switches' starting values, which they
+do not publish.</p>
 <h3 id="control-conductors">Control Conductors<a class="headerlink" href="#control-conductors" title="Permanent link">¶</a></h3>
 <p>Below the controls, <strong>Control Conductors</strong> are simulated <a href="https://solarnetwork.github.io/solarnode-handbook/users/controls/conductor/">Control Conductor</a>
 components. A conductor runs its tasks when an <code>OrchestrateControls</code> instruction, names it in its <code>service</code> parameter. Each task sets a
@@ -752,6 +842,8 @@ placeholders, like <code>{duration}</code>. A <strong>Static Value</strong> is u
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -784,10 +876,10 @@ placeholders, like <code>{duration}</code>. A <strong>Static Value</strong> is u
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.tracking", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../js/open_in_new_tab.js"></script>
       
