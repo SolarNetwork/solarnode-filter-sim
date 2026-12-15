@@ -73,6 +73,9 @@ beside it, in a Python environment with pvlib installed. One server serves both 
 python sn-pvlib-server.py
 ```
 
+The [pvlib filter support](https://solarnetwork.github.io/solarnode-filter-sim/pvlib/) page of the
+simulator's guide gives the steps to set up the server and start it on macOS, Linux, and Windows.
+
 If the server is not running, or returns an error, the filter logs the error and leaves the datum
 unchanged, like on a node. The Execution Flow shows each request and its result.
 

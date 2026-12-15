@@ -7,3 +7,4 @@ nav:
   - running-a-simulation.md
   - datum-sources.md
   - controls-and-instructions.md
+  - pvlib.md
