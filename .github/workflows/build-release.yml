@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    name: s10k on ${{ matrix.os }}
+    name: sn-filter-sim on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     
     strategy:
